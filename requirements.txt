@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+requests
+pandas
+openpyxl
+xlsxwriter
+streamlit
+python-multipart
+pdfplumber
+PyGithub
+
+
+# Frontend run command - streamlit run frontend/streamlit_app.py
+
+# Backend run command - uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload

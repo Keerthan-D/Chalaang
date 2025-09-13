@@ -1,0 +1,23 @@
+@startuml
+title AI-Powered Audit Bot – Sequence Diagram
+
+actor User
+participant "Streamlit UI" as UI
+participant "AI Parser" as Parser
+participant "Rule Engine" as Rules
+participant "Data Loader" as Loader
+participant "Audit Logic" as Audit
+participant "Response Generator" as Response
+
+User -> UI : Enter query ("Show PRs merged without approval")
+UI -> Parser : Send query string
+Parser -> Parser : Extract intent, entities (e.g., pr_number, reviewer)
+Parser -> Rules : Pass parsed intent
+Rules -> Loader : Request PR or asset data
+Loader -> Audit : Supply structured data
+Audit -> Rules : Apply audit rules\n(e.g., no reviews, changes requested)
+Rules -> Response : Send flagged results
+Response -> UI : Display audit summary
+UI -> User : Show results with highlights
+
+@enduml
